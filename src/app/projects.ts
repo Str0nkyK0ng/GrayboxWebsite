@@ -44,4 +44,4 @@ export let Projects: Project[] = rawProjects.map((p) => {
   };
 });
 
-export default Projects;
+export default Projects.reverse();

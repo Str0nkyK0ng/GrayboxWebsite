@@ -14,7 +14,13 @@
  */
 import path from 'path';
 import fs from 'fs';
-import { createCanvas, loadImage, GlobalFonts, Image, SKRSContext2D } from '@napi-rs/canvas';
+import {
+  createCanvas,
+  loadImage,
+  GlobalFonts,
+  Image,
+  SKRSContext2D,
+} from '@napi-rs/canvas';
 import { Projects, Project } from '../src/app/projects';
 
 const ROOT = path.join(__dirname, '..');
@@ -34,7 +40,10 @@ const LOGO_SIZE = 68;
 const LOGO_GAP = 12;
 
 // Register the site's "Redaction" font under the same family name used in globals.css.
-GlobalFonts.registerFromPath(path.join(ROOT, 'public/fonts/Redaction50-Regular.otf'), 'Redaction');
+GlobalFonts.registerFromPath(
+  path.join(ROOT, 'public/fonts/Redaction50-Regular.otf'),
+  'Redaction',
+);
 
 const LOGO_PATH = path.join(ROOT, 'public/graphics/pfp_transparent.png');
 
@@ -70,13 +79,8 @@ function drawCover(
 
 /** Loads an image from a remote URL, an absolute path, or a path relative to /public. */
 async function loadProjectImage(src: string): Promise<Image> {
-  if (/^https?:\/\//.test(src)) {
-    const res = await fetch(src);
-    if (!res.ok) throw new Error(`Failed to fetch image ${src}: ${res.status}`);
-    const buf = Buffer.from(await res.arrayBuffer());
-    return loadImage(buf);
-  }
-  const filePath = path.isAbsolute(src) ? src : path.join(ROOT, 'public', src);
+  const filePath = path.join(ROOT, 'public', src);
+  console.log(filePath);
   return loadImage(filePath);
 }
 
@@ -85,10 +89,17 @@ async function loadProjectImage(src: string): Promise<Image> {
  * which reserves space for descenders this all-caps text never uses) is centered
  * on `centerY`. `ctx.font` must already be set. Leaves `textBaseline` as 'alphabetic'.
  */
-function fillTextInkCentered(ctx: SKRSContext2D, text: string, x: number, centerY: number) {
+function fillTextInkCentered(
+  ctx: SKRSContext2D,
+  text: string,
+  x: number,
+  centerY: number,
+) {
   ctx.textBaseline = 'alphabetic';
   const metrics = ctx.measureText(text);
-  const baselineY = centerY + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
+  const baselineY =
+    centerY +
+    (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
   ctx.fillText(text, x, baselineY);
 }
 
@@ -109,7 +120,9 @@ function drawRightAlignedDateRange(
   const [start, end] = text.split(' - ');
   const firstLine = `${start} -`;
   const metrics = ctx.measureText(firstLine);
-  const baselineY = centerY + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
+  const baselineY =
+    centerY +
+    (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
   ctx.fillText(firstLine, x, baselineY);
   ctx.fillText(end, x, baselineY + lineHeight);
 }
@@ -137,14 +150,19 @@ export async function generatePost(project: Project): Promise<Buffer> {
   ctx.font = '40px Redaction';
   const nameX = PADDING + LOGO_SIZE + LOGO_GAP;
   const nameCenterY = logoY + LOGO_SIZE / 2;
-  fillTextInkCentered(ctx, project.artistName.toUpperCase(), nameX, nameCenterY);
+  fillTextInkCentered(
+    ctx,
+    project.artistName.toUpperCase() + ' ' + project.workName.toUpperCase(),
+    nameX,
+    nameCenterY,
+  );
 
   // Venue // Address, below the name, left-aligned with the logo.
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = OFF_WHITE;
   ctx.font = '30px Redaction';
   const venueLineY = logoY + LOGO_SIZE + 40;
-  ctx.fillText(`${project.venue} // ${project.address}`.toUpperCase(), PADDING, venueLineY);
+  ctx.fillText(`${project.venue}`.toUpperCase(), PADDING, venueLineY);
 
   // Date range, right-aligned, wraps to two lines if it doesn't fit.
   const dateText = `${formatDate(project.launchDate)} - ${formatDate(project.endDate)}`;
@@ -155,7 +173,7 @@ export async function generatePost(project: Project): Promise<Buffer> {
     dateText,
     CANVAS_SIZE - PADDING,
     nameCenterY,
-    36,
+    1000,
   );
 
   return canvas.toBuffer('image/png');

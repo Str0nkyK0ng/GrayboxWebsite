@@ -5,13 +5,10 @@ import Header from './components/Header';
 import Projects from './projects';
 import ProjectSpotlight from './components/ProjectSpotlight';
 
-
-
 function LP() {
-
   return (
     <Layout>
-        <ProjectSpotlight project={Projects[Projects.length-1]}></ProjectSpotlight>
+      <ProjectSpotlight project={Projects[0]}></ProjectSpotlight>
     </Layout>
   );
 }

@@ -44,9 +44,16 @@ function markdownToText(markdown: string): string {
   return toString(fromMarkdown(markdown)).replace(/\s+/g, ' ').trim();
 }
 
-function slugFromFilename(filename: string): string {
-  // Strip the ".md" extension and an optional leading "01-" ordering prefix.
-  return filename.replace(/\.md$/, '').replace(/^\d+-/, '');
+function slugify(text: string): string {
+  return text
+    .toString()
+    .normalize('NFD') // Split accented characters into base letters and diacritics
+    .replace(/[\u0300-\u036f]/g, '') // Remove diacritic marks
+    .toLowerCase() // Convert to lowercase
+    .trim() // Remove leading and trailing whitespace
+    .replace(/[^a-z0-9\s-]/g, '') // Remove invalid characters
+    .replace(/[\s_-]+/g, '-') // Replace spaces, underscores, and multiple hyphens with a single hyphen
+    .replace(/^-+|-+$/g, ''); // Trim hyphens from start and end
 }
 
 function generate(): void {
@@ -63,7 +70,13 @@ function generate(): void {
     const workDescription = extractSection(content, 'Work Description');
 
     return {
-      slug: slugFromFilename(file),
+      slug: slugify(
+        data.artistName +
+          '-' +
+          Number(new Date(data.launchDate).getMonth() + 1) +
+          '-' +
+          new Date(data.launchDate).getFullYear(),
+      ),
       artistName: data.artistName ?? '',
       artistLink: data.artistLink ?? '',
       artistDescriptionHtml: markdownToHtml(artistDescription),
