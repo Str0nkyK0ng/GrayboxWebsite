@@ -6,7 +6,7 @@ launchDate: "1-06-2027"
 endDate: "2-06-2027"
 venue: 2220 Arts + Archives
 address: 2220 Beverly Blvd, Los Angeles, CA 90057
-img: "/graphics/02-hua/placeholderProjectFTM.jpg"
+img: "/graphics/02-hua/screenshot-1.png"
 locationGoogleMapsLink: "https://www.2220arts.org"
 coordinates:
   lat: 34.0672617
@@ -15,7 +15,7 @@ coordinates:
 
 ## Artist Description
 
-Born on the cusp of the Internet age in Malaysia, Hua Chai (they/he, @huazzers) is a gender-glitched experimental media artist who is inspired by how Internet phenomena interfaces with individual expression, community interactions, socio-political infrastructures, and identity formation. Hua makes playful interactive digital projects (dubbed as “games” for convenience’s sake) which act as a collective portrait of their observations and experiences.
+Hua Chai (they/he) is a maker and educator of queer games, interactive archives, and computer simulations. They developed their MFA thesis on “The Yaoi Homunculus”, a speculative alchemical study of the fujoshi-to-transmasculine pipeline using game engines, sex toys, boys’ love comics, and performance rituals. They are also a co-founding member of zinester collectives Pissboy & Flowerboy (US) and Cryptid Crossing (SG).
 
 ## Work Description
 
